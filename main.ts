@@ -83,6 +83,11 @@ function solve(lines: string[]): { prefix: string; count: number } {
       const left = stack.length > 0 ? stack[stack.length - 1] + 1 : 0;
       const right = i - 1;
       const count = right - left + 2;
+      // A candidate that cannot win on (count, length) needs no prefix:
+      // count is the primary key, length the secondary, so skip the
+      // extraction (and its string allocation) unless it can still win.
+      if (count < bestCount) continue;
+      if (count === bestCount && height < bestLen) continue;
       const prefix = takeCodePoints(sorted[left], height);
       if (
         count > bestCount ||
